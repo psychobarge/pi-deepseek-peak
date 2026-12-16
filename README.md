@@ -73,6 +73,18 @@ To test a local branch, `pi install /absolute/path/to/pi-deepseek-peak` (it repl
 
 See [CHANGELOG.md](CHANGELOG.md) for version history.
 
+## My other pi extensions & tools
+
+| Extension/tool | What it does | Install |
+|---|---|---|
+| [pi-spec-mode](https://github.com/psychobarge/pi-spec-mode) | Writes feature specs with the agent and keeps them true to the code | `pi install npm:pi-spec-mode` |
+| [pi-memory-forge](https://github.com/psychobarge/pi-memory-forge) (beta) | Gives the agent a per-project memory across sessions | `pi install npm:pi-memory-forge@beta` |
+| [pi-web-tester](https://github.com/psychobarge/pi-web-tester) | Gives the agent a real browser to test web apps | `pi install git:github.com/psychobarge/pi-web-tester` |
+| [pi-deepseek-vision](https://github.com/psychobarge/pi-deepseek-vision) | Gives DeepSeek vision through a local or remote vision LLM | `pi install npm:pi-deepseek-vision` |
+| [pi-sessions](https://github.com/psychobarge/pi-sessions) | Terminal UI for browsing, previewing, resuming and managing Pi sessions | `pipx install pi-sessions-tui` |
+| [pi-sandbox](https://github.com/psychobarge/pi-sandbox) | Runs pi in a Docker container on macOS that sees only the folders you allow, API keys hidden behind a proxy | `git clone` + `./install.sh` |
+| [pi-sandbox-windows](https://github.com/psychobarge/pi-sandbox-windows) | The Windows version of pi-sandbox | `git clone` + `.\install.ps1` |
+
 ## License
 
 MIT
