@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.9 (2026-12-18)
+
+- `/dsp-cost` says "N entries without a rate entry" instead of "N messages": since pi's `pi.appendUsage()`, a `usage` entry can be an extension's usage (e.g. a subagent run), not a message
+- Documentation only, no change in the numbers: `usage` entries are no longer described as cache keep-warm requests only. pi stamps them when appended, so a long subagent run is priced at its completion time, not its start (a keep-warm request is maxTokens 1, start ≈ end). DeepSeek models are still re-priced; other models keep pi's stored cost
+
 ## 1.3.8 (2026-11-06)
 
 - 2027 Chinese public holidays added to `CHINA_HOLIDAY_RANGES` from the official State Council notice (国办发明电〔2026〕10号, 2026-11-05, <https://www.gov.cn/zhengce/content/202611/content_7085101.htm>); the table previously expired on 2027-01-01, a holiday weekday that would have shown as peak and been billed double
