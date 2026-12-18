@@ -198,7 +198,8 @@ export interface SessionCost {
 
 /**
  * Real session cost from session entries: per-message model and request-start timestamp, peak/off-peak split.
- * Assistant replies and `usage` entries (cache keep-warm requests) are re-priced; tool results and
+ * Assistant replies and `usage` entries (cache keep-warm requests, extension usage such as subagent runs via
+ * `pi.appendUsage`) are re-priced; tool results and
  * compaction/branch summaries keep pi's stored cost, like the footer (message_end only patches assistants).
  */
 export function sessionCost(entries: any[]): SessionCost {
@@ -225,7 +226,8 @@ export function sessionCost(entries: any[]): SessionCost {
 				result.total += msg.usage.cost?.total ?? 0;
 			}
 		} else if (entry.type === "usage" && entry.usage) {
-			// pi stamps it on completion, but a warm request is maxTokens 1, so start ≈ end. model = responseModel ?? model.
+			// Stamped when appended (completion), not at request start: exact for a cache-warm request (maxTokens 1),
+			// but a long subagent run is priced at its end time. model = responseModel ?? model.
 			ids = [entry.model];
 			usage = entry.usage;
 		} else if ((entry.type === "compaction" || entry.type === "branch_summary") && entry.usage) {
@@ -382,7 +384,7 @@ export default function (pi: ExtensionAPI) {
 			if (fallbackMessages > 0) {
 				const ids = unknownModels.length ? ` (${unknownModels.join(", ")})` : "";
 				lines.push(
-					`${fallbackMessages} message${fallbackMessages === 1 ? "" : "s"} without a rate entry${ids} — kept at pi's bundled cost`,
+					`${fallbackMessages} ${fallbackMessages === 1 ? "entry" : "entries"} without a rate entry${ids} — kept at pi's bundled cost`,
 				);
 			}
 			ctx.ui.notify(lines.join("\n"), "info");

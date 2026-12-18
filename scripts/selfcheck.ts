@@ -141,7 +141,7 @@ const lone = sessionCost([
 ]);
 close(lone.total, 3.25);
 assert.equal(lone.fallbackMessages, 0);
-// `usage` entries (cache keep-warm requests) are re-priced from their model at their timestamp
+// `usage` entries (cache keep-warm requests, extension usage) are re-priced from their model at their timestamp
 const warm = sessionCost([{ type: "usage", model: "deepseek-flash", timestamp: new Date(mon + 2 * H).toISOString(), usage: u(0, 1e6, 0, 9) }]);
 close(warm.total, 0.006); // peak cache hit, not the stored 9
 close(warm.peakCost, 0.006);
